@@ -1,5 +1,5 @@
 **FREE
-//- Copyright (c) 2021-2023 Christian Brunner
+//- Copyright (c) 2021 - 2026 Christian Brunner
 //-
 //- Permission is hereby granted, free of charge, to any person obtaining a copy
 //- of this software and associated documentation files (the "Software"), to deal
@@ -157,6 +157,24 @@ END-PROC;
 
 
 //#########################################################################
+// release allocated storage
+DCL-PROC freeStorage EXPORT;
+ DCL-PI *N;
+  pInputParmDS LIKEDS(InputParmDS_T);
+ END-PI;
+ //------------------------------------------------------------------------
+
+ If ( pInputParmDS.Data <> *NULL );
+   Monitor;
+    Dealloc(E) pInputParmDS.Data;
+    On-Error;
+   EndMon;
+ EndIf;
+
+END-PROC;
+
+
+//#########################################################################
 // write data to http-server
 DCL-PROC writeHTTPOut EXPORT;
  DCL-PI *N;
@@ -200,7 +218,7 @@ DCL-PROC getHTTPHeader EXPORT;
                    'Content-Type: application/json; charset=utf-8' + CRLF + CRLF;
    When ( pType = HTTP_PDF_OK );
      HTTPHeader = 'Status: 200 OK' + CRLF +
-                   'Content-Type: application/pdf; charset=utf-8' + CRLF + CRLF;
+                   'Content-Type: application/pdf' + CRLF + CRLF;
    When ( pType = HTTP_OK );
      HTTPHeader = 'Status: 200 OK' + CRLF +
                    'Content-Type: text/plain' + CRLF + CRLF;
@@ -254,6 +272,7 @@ DCL-PROC translateData EXPORT;
  END-PI;
 
  /INCLUDE QRPGLECPY,ICONV
+ DCL-DS iConvDS LIKEDS(iConv_T) INZ;
  //------------------------------------------------------------------------
 
  iConvDS.iConvHandler = pData;

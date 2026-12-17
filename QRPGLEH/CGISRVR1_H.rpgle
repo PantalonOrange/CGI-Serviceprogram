@@ -1,5 +1,5 @@
 **FREE
-//- Copyright (c) 2021-2023 Christian Brunner
+//- Copyright (c) 2021 - 2026 Christian Brunner
 //-
 //- Permission is hereby granted, free of charge, to any person obtaining a copy
 //- of this software and associated documentation files (the "Software"), to deal
@@ -47,6 +47,10 @@ DCL-PR getValueByName CHAR(128);
  InputParmDS LIKEDS(InputParmDS_T) CONST;
 END-PR;
 
+DCL-PR freeStorage;
+ pInputParmDS LIKEDS(InputParmDS_T);
+END-PR;
+
 // Translate data between different codepages
 DCL-PR translateData;
  Data POINTER CONST;
@@ -84,7 +88,7 @@ DCL-C HTTP_UNAUTHORIZED 4;
 DCL-C HTTP_FORBIDDEN 5;
 DCL-C HTTP_NOT_FOUND 6;
 
-// HTTP_Codes
+// HTTP-Codes
 DCL-C HTTP_CODE_OK 200;
 DCL-C HTTP_CODE_CREATED 201;
 DCL-C HTTP_CODE_ACCEPTED 202;
@@ -97,6 +101,16 @@ DCL-C HTTP_CODE_INTERNAL_SERVER_ERROR 500;
 DCL-C HTTP_CODE_NOT_IMPLEMENTED 501;
 DCL-C HTTP_CODE_SERVICE_UNAVAILABLE 503;
 DCL-C HTTP_CODE_NOT_EXTENDED 510;
+
+// Content-types
+DCL-C CONTENT_TYPE_APPLICATION_OCTET 'application/octet-stream';
+DCL-C CONTENT_TYPE_APPLICATION_XML 'application/xml';
+DCL-C CONTENT_TYPE_APPLICATION_JSON 'application/json';
+DCL-C CONTENT_TYPE_TEXT_PLAIN 'text/plain';
+DCL-C CONTENT_TYPE_TEXT_HTML 'text/html';
+DCL-C CONTENT_TYPE_TEXT_XML 'text/xml';
+DCL-C CONTENT_TYPE_IMAGE_JPEG 'image/jpeg';
+DCL-C CONTENT_TYPE_IMAGE_PNG 'image/png';
 
 // Constant fields to translate between codepages
 DCL-C UTF8 1208;

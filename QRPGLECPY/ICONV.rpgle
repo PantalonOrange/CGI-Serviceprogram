@@ -1,5 +1,5 @@
 **FREE
-//- Copyright (c) 2019 - 2021 Christian Brunner
+//- Copyright (c) 2019 - 2026 Christian Brunner
 //-
 //- Permission is hereby granted, free of charge, to any person obtaining a copy
 //- of this software and associated documentation files (the "Software"), to deal
@@ -67,7 +67,7 @@ DCL-DS ToDS QUALIFIED;
   R CHAR(8) INZ(*ALLX'00');
 END-DS;
 
-DCL-DS iConvDS QUALIFIED INZ;
+DCL-DS iConv_T QUALIFIED TEMPLATE;
   iConvHandler POINTER;
   Length UNS(10);
 END-DS;
